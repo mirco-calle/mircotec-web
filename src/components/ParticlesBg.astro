@@ -1,0 +1,122 @@
+<canvas id="mircotec-particles" class="particles-layer" aria-hidden="true"></canvas>
+
+<script>
+  const startParticles = () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const canvas = document.getElementById('mircotec-particles') as HTMLCanvasElement | null;
+    if (!canvas || canvas.dataset['bound'] === 'true') return;
+    canvas.dataset['bound'] = 'true';
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let rafId = 0;
+    const mouse = { x: -9999, y: -9999 };
+
+    // Exact proportions from mircodev-web/components/cover-particles.tsx
+    const isMobile = window.innerWidth < 768;
+    const count = isMobile ? 40 : 80;
+    const linkDist = 150;
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    resize();
+
+    // tsParticles size 8..10 = ~4..5px radius dots at opacity 0.4, speed gentle
+    const particles = Array.from({ length: count }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 1.15,
+      vy: (Math.random() - 0.5) * 1.15,
+      r: 4 + Math.random() * 1.5,
+    }));
+
+    const onPointerMove = (e: PointerEvent) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    };
+    const onPointerLeave = () => {
+      mouse.x = -9999;
+      mouse.y = -9999;
+    };
+
+    const step = () => {
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i]!;
+        p.x += p.vx;
+        p.y += p.vy;
+
+        const mdx = p.x - mouse.x;
+        const mdy = p.y - mouse.y;
+        const mDist = Math.hypot(mdx, mdy);
+        if (mDist > 0 && mDist < 150) {
+          const force = (150 - mDist) / 150;
+          p.x += (mdx / mDist) * force * 2.4;
+          p.y += (mdy / mDist) * force * 2.4;
+        }
+
+        if (p.x < 0 || p.x > width) {
+          p.vx *= -1;
+          p.x = Math.max(0, Math.min(width, p.x));
+        }
+        if (p.y < 0 || p.y > height) {
+          p.vy *= -1;
+          p.y = Math.max(0, Math.min(height, p.y));
+        }
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j]!;
+          const dx = p.x - q.x;
+          const dy = p.y - q.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < linkDist) {
+            const alpha = (1 - dist / linkDist) * 0.55;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = `rgba(59, 130, 246, ${alpha.toFixed(3)})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(59, 130, 246, 0.4)';
+        ctx.fill();
+      }
+
+      rafId = requestAnimationFrame(step);
+    };
+
+    const onVisibility = () => {
+      if (document.hidden) {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = 0;
+      } else if (!rafId) {
+        rafId = requestAnimationFrame(step);
+      }
+    };
+
+    window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('pointerleave', onPointerLeave, { passive: true });
+    document.addEventListener('visibilitychange', onVisibility);
+    rafId = requestAnimationFrame(step);
+  };
+
+  startParticles();
+</script>

@@ -1,0 +1,14 @@
+---
+import type { Thing } from 'schema-dts';
+
+interface Props {
+  graph: Thing[];
+}
+
+const json = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': Astro.props.graph,
+}).replace(/</g, '\\u003c');
+---
+
+<script type="application/ld+json" set:html={json} is:inline />

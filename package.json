@@ -1,0 +1,40 @@
+{
+  "name": "mircotec-web",
+  "type": "module",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "cross-env ASTRO_TELEMETRY_DISABLED=1 astro dev",
+    "build": "cross-env ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "preview": "cross-env ASTRO_TELEMETRY_DISABLED=1 astro preview --force",
+    "check": "cross-env ASTRO_TELEMETRY_DISABLED=1 astro check",
+    "glb:optimize": "node scripts/optimize-models.mjs",
+    "glb:types": "node scripts/generate-model-types.mjs",
+    "glb:verify": "node scripts/verify-models.mjs",
+    "og:generate": "node scripts/generate-og.mjs",
+    "seo:lint": "node scripts/seo-lint.mjs",
+    "seo:schema": "node scripts/validate-jsonld.mjs",
+    "qa:static": "npm run glb:verify && npm run check && npm run build && npm run seo:lint && npm run seo:schema"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/urbanist": "^5.3.1",
+    "@fontsource/urbanist": "^5.3.1",
+    "astro": "^7.5.2",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.32",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@gltf-transform/cli": "^4.5.1",
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "@types/three": "^0.187.0",
+    "cross-env": "^10.1.0",
+    "schema-dts": "^2.1.0",
+    "typescript": "^6.0.3"
+  }
+}

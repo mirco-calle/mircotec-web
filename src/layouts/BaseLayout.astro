@@ -1,0 +1,83 @@
+---
+import '@fontsource/urbanist/400.css';
+import '@fontsource/urbanist/500.css';
+import '@fontsource/urbanist/600.css';
+import '@fontsource/urbanist/700.css';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import type { Thing } from 'schema-dts';
+import Seo from '../components/seo/Seo.astro';
+import JsonLd from '../components/seo/JsonLd.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import StickyCta from '../components/StickyCta.astro';
+import ParticlesBg from '../components/ParticlesBg.astro';
+import { SITE } from '../config/site';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  ogImage?: string | undefined;
+  noindex?: boolean | undefined;
+  graph?: Thing[] | undefined;
+  showParticles?: boolean | undefined;
+}
+
+const {
+  title,
+  description,
+  path,
+  ogImage,
+  noindex = false,
+  graph,
+  showParticles = true,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang={SITE.locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <meta name="theme-color" content="#0a0e27" />
+    <Seo
+      title={title}
+      description={description}
+      path={path}
+      ogImage={ogImage}
+      noindex={noindex}
+    />
+    {graph && graph.length > 0 && <JsonLd graph={graph} />}
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    {showParticles && <ParticlesBg />}
+    <div id="page-curtain" class="page-curtain" aria-hidden="true"></div>
+    <div class="page-shell">
+      <Header currentPath={path} />
+      <main id="contenido" tabindex="-1">
+        <slot />
+      </main>
+      <Footer />
+    </div>
+    <StickyCta currentPath={path} />
+    <script>
+      import '../lib/track';
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const curtain = document.getElementById('page-curtain');
+        if (curtain) {
+          curtain.classList.add('is-animating');
+          curtain.addEventListener(
+            'animationend',
+            () => curtain.classList.remove('is-animating'),
+            { once: true },
+          );
+        }
+      }
+    </script>
+  </body>
+</html>

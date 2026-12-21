@@ -1,0 +1,145 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { SITE } from '../../config/site';
+import {
+  breadcrumbs,
+  businessNode,
+  organizationNode,
+  webPageNode,
+  websiteNode,
+} from '../../seo/schema';
+
+const title = 'Metodología y Tecnología Estructural | MircoTec';
+const description =
+  'Flujo de ingeniería estructural en 4 pasos potenciado por automatización: recepción, análisis optimizado, BIM en Revit y memorias en LaTeX.';
+const path = '/metodologia/';
+const graph = [
+  organizationNode(),
+  websiteNode(),
+  businessNode(),
+  webPageNode(path, title, description),
+  breadcrumbs([
+    { name: 'Inicio', path: '/' },
+    { name: 'Metodología', path },
+  ]),
+];
+---
+
+<BaseLayout title={title} description={description} path={path} graph={graph}>
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <ol class="breadcrumbs" aria-label="Ruta de navegación">
+        <li><a href="/">Inicio</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">Metodología</li>
+      </ol>
+      <span class="badge">Flujo de trabajo</span>
+      <h1 class="page-title">
+        Ingeniería Tradicional <span class="text-gradient">Potenciada por Automatización</span>
+      </h1>
+      <div class="divider-bar"></div>
+      <p class="lead">
+        Cómo logro entregas más rápidas, precisas y documentadas que un flujo convencional.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="pasos-title">
+    <div class="container">
+      <div class="section__header">
+        <p class="eyebrow">Proceso en 4 pasos</p>
+        <h2 id="pasos-title" class="section-title">De la arquitectura a la memoria en LaTeX</h2>
+      </div>
+
+      <div class="grid-2">
+        {
+          SITE.methodologySteps.map((step) => (
+            <article class="card card-hover">
+              <span class="card__num" aria-hidden="true">
+                {step.number}
+              </span>
+              <h3 class="card__title">{step.title}</h3>
+              <p class="card__text">{step.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="ia-automatizacion" aria-labelledby="ia-title">
+    <div class="container">
+      <div class="section__header section__header--center">
+        <span class="badge badge--green">Velocidad + Control Humano</span>
+        <h2 id="ia-title" class="section-title">
+          Automatización e IA como <span class="text-gradient">acelerador, no como atajo</span>
+        </h2>
+        <p class="lead">
+          Utilizo herramientas de automatización e inteligencia artificial únicamente para agilizar
+          tareas repetitivas y reducir tiempos de entrega, manteniendo intacto el rigor técnico.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card card-hover ai-split-card--auto">
+          <span class="badge">Lo que se automatiza · Velocidad</span>
+          <h3 class="card__title">Aceleración de procesos repetitivos</h3>
+          <ul class="card__list">
+            <li>
+              <strong>Interoperabilidad y scripts:</strong> apoyo en Python / Excel / APIs para
+              transferir geometrías, secciones y tablas entre ETABS / Robot y Revit sin retrabajo.
+            </li>
+            <li>
+              <strong>Iteración de alternativas:</strong> comparación rápida de cuantías de acero y
+              hormigón cuando cambia la arquitectura.
+            </li>
+            <li>
+              <strong>Maquetación en LaTeX:</strong> volcado automatizado de tablas, cuadros y
+              formato editorial auditable.
+            </li>
+            <li>
+              <strong>Cruce documental:</strong> validación de planillas y cómputos base para
+              reducir errores de transcripción manual.
+            </li>
+          </ul>
+        </article>
+
+        <article class="card card-hover ai-split-card--human">
+          <span class="badge badge--green">Lo que nunca se delega · Rigor</span>
+          <h3 class="card__title">Criterio, verificación y firma humana</h3>
+          <ul class="card__list">
+            <li>Modelación y criterio del sistema estructural adecuado para el proyecto.</li>
+            <li>Interpretación del estudio de suelos, cargas y condiciones reales de obra.</li>
+            <li>Verificación normativa estricta de cada elemento crítico y deformación.</li>
+            <li>Revisión técnica final y firma del Ingeniero Civil responsable.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="ecosistema-title">
+    <div class="container">
+      <div class="section__header">
+        <p class="eyebrow">Ecosistema tecnológico</p>
+        <h2 id="ecosistema-title" class="section-title">Herramientas estándar de la industria</h2>
+      </div>
+
+      <div class="grid-3">
+        {
+          SITE.techEcosystem.map((group) => (
+            <article class="card card-hover">
+              <h3 class="card__title">{group.category}</h3>
+              <ul class="chip-list">
+                {group.items.map((item) => <li class="chip">{item}</li>)}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner />
+</BaseLayout>

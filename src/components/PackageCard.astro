@@ -1,0 +1,40 @@
+---
+import type { ServicePackage } from '../config/site';
+
+interface Props {
+  pkg: ServicePackage;
+}
+
+const { pkg } = Astro.props;
+---
+
+<article class:list={['card', 'card-hover', pkg.featured && 'card--featured']} id={pkg.id}>
+  <span class:list={['badge', pkg.featured && 'badge--green']}>
+    {pkg.featured && <span class="status-dot" aria-hidden="true"></span>}
+    {pkg.badge}
+  </span>
+  <h3 class="card__title">{pkg.name}</h3>
+  <p
+    style={`margin: 0; font-size: 0.92rem; font-weight: 600; color: ${pkg.featured ? 'var(--intelligent-400)' : 'var(--tech-400)'};`}
+  >
+    {pkg.audience}
+  </p>
+  <p class="card__text">
+    <strong>Enfoque:</strong> {pkg.focus}
+  </p>
+  <ul class="card__list">
+    {pkg.includes.map((item) => <li>{item}</li>)}
+  </ul>
+  <p class="value-note">
+    <strong>Propuesta de valor:</strong> {pkg.valueProp}
+  </p>
+  <div class="card__footer">
+    <a
+      class:list={['btn', pkg.featured ? 'btn--success' : 'btn--primary']}
+      href={`/contacto/?paquete=${pkg.id}`}
+      style="width: 100%;"
+    >
+      {pkg.ctaLabel} →
+    </a>
+  </div>
+</article>

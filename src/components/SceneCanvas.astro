@@ -1,0 +1,15 @@
+---
+interface Props {
+  hydrate?: 'interaction' | 'immediate';
+}
+
+const { hydrate = 'interaction' } = Astro.props;
+---
+
+<scene-canvas data-hydrate={hydrate} aria-hidden="true">
+  <canvas></canvas>
+</scene-canvas>
+
+<script>
+  import '../3d/scene-canvas';
+</script>

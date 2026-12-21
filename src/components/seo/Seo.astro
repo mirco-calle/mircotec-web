@@ -1,0 +1,39 @@
+---
+import { SITE } from '../../config/site';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  ogImage?: string | undefined;
+  noindex?: boolean | undefined;
+}
+
+const {
+  title,
+  description,
+  path,
+  ogImage = SITE.defaultOg,
+  noindex = false,
+} = Astro.props;
+
+const canonical = new URL(path, Astro.site ?? SITE.url).href;
+const og = new URL(ogImage, Astro.site ?? SITE.url).href;
+const siteNoindex = import.meta.env.PUBLIC_NOINDEX === '1';
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{(noindex || siteNoindex) && <meta name="robots" content="noindex,follow" />}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={og} />
+<meta property="og:locale" content={SITE.ogLocale} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={og} />

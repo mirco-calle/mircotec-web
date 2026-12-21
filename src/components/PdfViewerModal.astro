@@ -1,0 +1,101 @@
+<dialog id="pdf-viewer-modal" class="pdf-modal" aria-labelledby="pdf-viewer-title">
+  <div class="pdf-modal__header">
+    <div class="pdf-modal__meta">
+      <p class="eyebrow" style="margin: 0;">Visor de Documento</p>
+      <h2 id="pdf-viewer-title" class="pdf-modal__title">Memoria de Cálculo Estructural</h2>
+    </div>
+
+    <div class="pdf-modal__actions">
+      <a
+        id="pdf-viewer-newtab"
+        class="btn btn--ghost pdf-modal__btn"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Abrir aparte ↗
+      </a>
+      <a
+        id="pdf-viewer-download"
+        class="btn btn--success pdf-modal__btn"
+        href="#"
+        download
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <path d="m7 10 5 5 5-5" />
+          <path d="M12 15V3" />
+        </svg>
+        Descargar PDF
+      </a>
+      <button
+        type="button"
+        id="pdf-viewer-close"
+        class="pdf-modal__close"
+        aria-label="Cerrar visualizador de PDF"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="pdf-modal__body">
+    <iframe
+      id="pdf-viewer-frame"
+      class="pdf-modal__frame"
+      title="Visualizador de PDF — Memoria de Cálculo Estructural"
+    ></iframe>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('pdf-viewer-modal') as HTMLDialogElement | null;
+  const frame = document.getElementById('pdf-viewer-frame') as HTMLIFrameElement | null;
+  const titleEl = document.getElementById('pdf-viewer-title');
+  const downloadEl = document.getElementById('pdf-viewer-download') as HTMLAnchorElement | null;
+  const newTabEl = document.getElementById('pdf-viewer-newtab') as HTMLAnchorElement | null;
+  const closeBtn = document.getElementById('pdf-viewer-close');
+
+  if (dialog && frame && titleEl && downloadEl && newTabEl && closeBtn) {
+    const closeDialog = () => {
+      dialog.close();
+      frame.removeAttribute('src');
+    };
+
+    document.addEventListener('click', (e) => {
+      const trigger = (e.target as Element | null)?.closest<HTMLElement>('[data-pdf-open]');
+      if (!trigger) return;
+
+      const src = trigger.dataset['pdfSrc'];
+      if (!src) return;
+
+      e.preventDefault();
+      const title = trigger.dataset['pdfTitle'] ?? 'Memoria de Cálculo Estructural';
+      const filename = trigger.dataset['pdfFilename'] ?? 'Memoria_Calculo_Estructural.pdf';
+
+      titleEl.textContent = title;
+      downloadEl.href = src;
+      downloadEl.setAttribute('download', filename);
+      newTabEl.href = src;
+      frame.src = `${src}#view=FitH`;
+
+      if (typeof dialog.showModal === 'function') {
+        dialog.showModal();
+      } else {
+        window.open(src, '_blank', 'noopener,noreferrer');
+      }
+    });
+
+    closeBtn.addEventListener('click', closeDialog);
+
+    dialog.addEventListener('cancel', () => {
+      frame.removeAttribute('src');
+    });
+
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) closeDialog();
+    });
+  }
+</script>

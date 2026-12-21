@@ -1,0 +1,28 @@
+---
+interface Props {
+  title?: string;
+  text?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+}
+
+const {
+  title = '¿Tienes un proyecto en puerta?',
+  text = 'Envíame los planos preliminares o el modelo arquitectónico y recibe una propuesta técnica y económica en menos de 24 horas.',
+  ctaLabel = 'Cotizar mi proyecto',
+  ctaHref = '/contacto/',
+} = Astro.props;
+---
+
+<section class="section">
+  <div class="container">
+    <div class="cta-banner">
+      <div style="display: grid; gap: 0.65rem; max-width: 40rem;">
+        <p class="eyebrow">Respuesta en menos de 24 horas</p>
+        <h2 class="section-title">{title}</h2>
+        <p class="lead">{text}</p>
+      </div>
+      <a class="btn btn--primary" href={ctaHref}>{ctaLabel}</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,349 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SceneCanvas from '../components/SceneCanvas.astro';
+import PackageCard from '../components/PackageCard.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { SITE } from '../config/site';
+import { whatsappUrl } from '../lib/contact';
+import mircoPortrait from '../assets/brand/mirco-portrait.png';
+import {
+  businessNode,
+  founderNode,
+  organizationNode,
+  webPageNode,
+  websiteNode,
+} from '../seo/schema';
+
+const title = 'MircoTec | Cálculo Estructural y Modelado BIM';
+const description =
+  'Cálculo estructural de alta precisión, modelado BIM en Revit y optimización de acero y hormigón para estudios de arquitectura y constructoras.';
+const path = '/';
+const graph = [
+  organizationNode(),
+  founderNode(),
+  websiteNode(),
+  businessNode(),
+  webPageNode(path, title, description),
+];
+
+const typewriterPhrases = [
+  'Cálculo Estructural en ETABS, Robot y SAFE',
+  'Modelado y Coordinación BIM en Revit (LOD 300–350)',
+  'Optimización de Acero y Hormigón bajo Norma',
+  'Automatización con IA para acelerar entregas',
+  'Memorias Técnicas Maquetadas en LaTeX',
+];
+
+const pillarStyles = ['blue', 'green', 'purple'] as const;
+const proofPills = [
+  { label: 'Entregas ágiles B2B', color: 'blue' },
+  { label: 'Revit LOD 300–350', color: 'green' },
+  { label: 'IA + Criterio y Firma Humana', color: 'blue' },
+] as const;
+
+const waLink = whatsappUrl('Hola Mirco, quiero cotizar un proyecto estructural con MircoTec.');
+---
+
+<BaseLayout title={title} description={description} path={path} graph={graph} showParticles={true}>
+  <div class="experience-band" data-scroll-story>
+    <div class="stage-sticky" aria-hidden="true">
+      <SceneCanvas hydrate="interaction" />
+    </div>
+
+    <section id="inicio" class="hero" aria-labelledby="hero-title">
+      <div class="hero__grid">
+        <div class="hero__avatar-col">
+          <div class="hero__avatar-ring">
+            <Image
+              src={mircoPortrait}
+              alt="Retrato de Mirco, Ingeniero Civil fundador de MircoTec y CEO de EC Construct"
+              width={640}
+              height={640}
+              widths={[320, 480, 640]}
+              sizes="(max-width: 896px) 260px, 352px"
+              format="webp"
+              quality={85}
+              loading="eager"
+              fetchpriority="high"
+              class="hero__avatar"
+            />
+          </div>
+        </div>
+
+        <div class="hero__copy">
+          <div class="hero__badge-wrap">
+            <span class="badge">
+              <span class="status-dot" aria-hidden="true"></span>
+              {SITE.hero.eyebrow}
+            </span>
+          </div>
+
+          <h1 id="hero-title" class="display-title hero__title-wrap">
+            Cálculo estructural,
+            <span class="text-gradient" style="display: block; margin-top: 0.5rem;">
+              BIM y automatización listos para obra.
+            </span>
+          </h1>
+
+          <p class="hero__typewriter">
+            <span data-typewriter data-phrases={JSON.stringify(typewriterPhrases)}>
+              {typewriterPhrases[0]}
+            </span>
+            <span class="hero__typewriter-cursor" aria-hidden="true"></span>
+          </p>
+
+          <p class="lead hero__lead">
+            Soy <strong style="color: #f8fafc;">Mirco</strong>, Ingeniero Civil (UMSA), fundador de{' '}
+            <strong style="color: #f8fafc;">MircoTec</strong> y CEO de{' '}
+            <strong style="color: #f8fafc;">EC Construct</strong>. Transformamos tus diseños
+            arquitectónicos en estructuras seguras, optimizadas y coordinadas en{' '}
+            <strong style="color: #f8fafc;">ETABS, Robot, SAFE y Revit</strong>.
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href={SITE.hero.primaryCtaHref}>
+              {SITE.hero.primaryCtaLabel} →
+            </a>
+            <a class="btn btn--secondary" href={SITE.hero.secondaryCtaHref}>
+              {SITE.hero.secondaryCtaLabel}
+            </a>
+          </div>
+
+          <div class="hero__quick-links">
+            <a class="hero__quick-link hero__quick-link--wa" href={waLink} target="_blank" rel="noopener noreferrer" data-track="cta_whatsapp_click">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.82 14.01c-.25.7-1.45 1.34-2 1.42-.51.08-1.15.11-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.1 1.33 2.4 1.48.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.18 1.42Z" />
+              </svg>
+              {SITE.phoneDisplay}
+            </a>
+            <span aria-hidden="true">·</span>
+            <a class="hero__quick-link" href={SITE.facebook} target="_blank" rel="noopener noreferrer">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v6h3v-6h3l1-3h-4v-2c0-.6.4-1 1-1z" />
+              </svg>
+              EC Construct (portafolio)
+            </a>
+          </div>
+
+          <div class="hero__proof-pills">
+            {
+              proofPills.map((pill) => (
+                <span class="proof-pill">
+                  <span
+                    class={pill.color === 'blue' ? 'proof-pill__check--blue' : 'proof-pill__check--green'}
+                    aria-hidden="true"
+                  >
+                    ✓
+                  </span>
+                  {pill.label}
+                </span>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {
+      SITE.storyChapters.map((chapter) => (
+        <section
+          id={chapter.id}
+          class:list={['story-section', `story-section--${chapter.side}`]}
+          aria-labelledby={`${chapter.id}-title`}
+        >
+          <div class="container">
+            <div class="story-section__copy">
+              <div class="card__head">
+                <span class="badge">{chapter.eyebrow}</span>
+                <span class="story-section__number" aria-hidden="true">
+                  {chapter.number}
+                </span>
+              </div>
+              <h2 id={`${chapter.id}-title`} class="section-title">
+                {chapter.title}
+              </h2>
+              <p class="lead">{chapter.description}</p>
+            </div>
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <div class="section--below">
+    <section class="section" id="por-que" aria-labelledby="pilares-title">
+      <div class="container">
+        <div class="section__header section__header--center">
+          <span class="badge">El problema que resolvemos</span>
+          <h2 id="pilares-title" class="section-title">
+            ¿Por qué los estudios y constructoras{' '}
+            <span class="text-gradient">trabajan conmigo?</span>
+          </h2>
+          <div class="divider-bar divider-bar--center"></div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom: 2.5rem;">
+          {
+            SITE.pillars.map((pillar, idx) => {
+              const style = pillarStyles[idx] ?? 'blue';
+              return (
+                <article class="card card-hover">
+                  <div class="card__head">
+                    <span class={`card__icon-box card__icon-box--${style}`} aria-hidden="true">
+                      {idx === 0 && (
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+                        </svg>
+                      )}
+                      {idx === 1 && (
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                          <path d="M3.27 6.96 12 12.01l8.73-5.05M12 22.08V12" />
+                        </svg>
+                      )}
+                      {idx === 2 && (
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M3 3v18h18" />
+                          <path d="m19 9-5 5-4-4-3 3" />
+                        </svg>
+                      )}
+                    </span>
+                    <span class="card__num" aria-hidden="true">
+                      0{idx + 1}
+                    </span>
+                  </div>
+                  <h3 class="card__title">{pillar.title}</h3>
+                  <p class="card__text">{pillar.description}</p>
+                </article>
+              );
+            })
+          }
+        </div>
+
+        <div class="stack-matrix" aria-label="Matriz de stack tecnológico">
+          <div class="stack-matrix__head">
+            <div>
+              <p class="eyebrow" style="margin-bottom: 0.2rem;">Ecosistema Técnico</p>
+              <h3 class="card__title">Ingeniería respaldada por software estándar de la industria</h3>
+            </div>
+            <span class="badge badge--green">Flujo Cálculo ⇄ BIM</span>
+          </div>
+
+          <div class="grid-3">
+            {
+              SITE.techEcosystem.map((group) => (
+                <div class="stack-cat">
+                  <p class="stack-cat__title">{group.category}</p>
+                  <ul class="chip-list">
+                    {group.items.map((item) => (
+                      <li class="chip">{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="resumen-servicios-title">
+      <div class="container">
+        <div class="section__header section__header--center">
+          <span class="badge">Servicios B2B</span>
+          <h2 id="resumen-servicios-title" class="section-title">
+            Soluciones Estructurales <span class="text-gradient">a Medida</span>
+          </h2>
+          <div class="divider-bar divider-bar--center"></div>
+        </div>
+
+        <div class="grid-3">
+          {
+            SITE.homeServices.map((service) => (
+              <article class="card card-hover">
+                <h3 class="card__title">{service.title}</h3>
+                <p class="card__text">{service.description}</p>
+                <div class="card__footer">
+                  <a class="btn btn--ghost" href={service.href}>
+                    Ver detalle →
+                  </a>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+
+        <div style="margin-top: 2rem; text-align: center;">
+          <a class="btn btn--secondary" href="/servicios/">Explorar todos los servicios</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="paquetes-home-title">
+      <div class="container">
+        <div class="section__header section__header--center">
+          <span class="badge badge--green">Paquetes de Servicios B2B</span>
+          <h2 id="paquetes-home-title" class="section-title">
+            Velocidad, precisión BIM y <span class="text-gradient">ahorro en obra</span>
+          </h2>
+          <p class="lead">
+            No vendemos horas de cálculo: entregamos certezas técnicas para estudios de
+            arquitectura, constructoras e inmobiliarias.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          {SITE.packages.map((pkg) => <PackageCard pkg={pkg} />)}
+        </div>
+      </div>
+    </section>
+
+    <CtaBanner />
+  </div>
+
+  <script>
+    const initTypewriter = () => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      document.querySelectorAll<HTMLElement>('[data-typewriter]').forEach((el) => {
+        if (el.dataset['bound'] === 'true') return;
+        el.dataset['bound'] = 'true';
+        const phrases = JSON.parse(el.dataset['phrases'] ?? '[]') as string[];
+        if (phrases.length < 2) return;
+
+        let pIdx = 0;
+        let cIdx = (phrases[0] ?? '').length;
+        let deleting = true;
+
+        const tick = () => {
+          if (!document.body.contains(el)) return;
+          const current = phrases[pIdx] ?? '';
+          if (!deleting) {
+            cIdx++;
+            el.textContent = current.slice(0, cIdx);
+            if (cIdx >= current.length) {
+              deleting = true;
+              setTimeout(tick, 2200);
+              return;
+            }
+            setTimeout(tick, 48);
+          } else {
+            cIdx--;
+            el.textContent = current.slice(0, cIdx);
+            if (cIdx <= 0) {
+              deleting = false;
+              pIdx = (pIdx + 1) % phrases.length;
+              setTimeout(tick, 340);
+              return;
+            }
+            setTimeout(tick, 26);
+          }
+        };
+
+        setTimeout(tick, 2200);
+      });
+    };
+
+    initTypewriter();
+  </script>
+</BaseLayout>

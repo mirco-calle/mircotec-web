@@ -1,0 +1,55 @@
+---
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+const isCurrent = (href: string): 'page' | undefined =>
+  href === '/'
+    ? currentPath === '/'
+      ? 'page'
+      : undefined
+    : currentPath.startsWith(href)
+      ? 'page'
+      : undefined;
+---
+
+<nav class="mobile-navbar" aria-label="Navegación móvil">
+  <div class="mobile-navbar__pill">
+    <a class="mobile-navbar__item" href="/" aria-current={isCurrent('/')} aria-label="Inicio" title="Inicio">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10.5L12 3l9 7.5" />
+        <path d="M5 10v10h14V10" />
+      </svg>
+    </a>
+    <a class="mobile-navbar__item" href="/servicios/" aria-current={isCurrent('/servicios/')} aria-label="Servicios" title="Servicios">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="16" rx="2" />
+        <path d="M3 10h18M9 4v16" />
+      </svg>
+    </a>
+    <a class="mobile-navbar__item" href="/metodologia/" aria-current={isCurrent('/metodologia/')} aria-label="Metodología" title="Metodología">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v3m0 12v3M3 12h3m12 0h3" />
+        <circle cx="12" cy="12" r="4" />
+      </svg>
+    </a>
+    <a class="mobile-navbar__item" href="/proyectos/" aria-current={isCurrent('/proyectos/')} aria-label="Proyectos" title="Proyectos">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
+      </svg>
+    </a>
+    <a class="mobile-navbar__item" href="/sobre-mi/" aria-current={isCurrent('/sobre-mi/')} aria-label="Sobre Mí" title="Sobre Mí">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="8" r="4" />
+        <path d="M4 20c0-4 3.6-6 8-6s8 2 8 6" />
+      </svg>
+    </a>
+    <a class="mobile-navbar__item" href="/contacto/" aria-current={isCurrent('/contacto/')} aria-label="Contacto" title="Contacto">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 6h16v12H4z" />
+        <path d="m4 7 8 6 8-6" />
+      </svg>
+    </a>
+  </div>
+</nav>

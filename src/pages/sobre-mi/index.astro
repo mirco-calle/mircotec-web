@@ -1,0 +1,117 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { SITE } from '../../config/site';
+import mircoPortrait from '../../assets/brand/mirco-portrait.png';
+import {
+  breadcrumbs,
+  businessNode,
+  founderNode,
+  organizationNode,
+  webPageNode,
+  websiteNode,
+} from '../../seo/schema';
+
+const title = 'Sobre Mí — Ing. Mirco, Calculista | MircoTec';
+const description =
+  'Perfil profesional de Mirco, Ingeniero Civil de la UMSA, fundador de MircoTec y CEO de EC Construct. Especialista en cálculo estructural y BIM.';
+const path = '/sobre-mi/';
+const graph = [
+  organizationNode(),
+  founderNode(),
+  websiteNode(),
+  businessNode(),
+  webPageNode(path, title, description),
+  breadcrumbs([
+    { name: 'Inicio', path: '/' },
+    { name: 'Sobre Mí', path },
+  ]),
+];
+---
+
+<BaseLayout title={title} description={description} path={path} graph={graph}>
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <ol class="breadcrumbs" aria-label="Ruta de navegación">
+        <li><a href="/">Inicio</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">Sobre Mí</li>
+      </ol>
+      <span class="badge">Perfil Profesional</span>
+      <h1 class="page-title">
+        Ingeniería con Rigor Académico <span class="text-gradient">y Visión Moderna</span>
+      </h1>
+      <div class="divider-bar"></div>
+      <p class="lead">
+        Soy <strong>{SITE.founderName}</strong>, Ingeniero Civil especializado en cálculo
+        estructural y flujos BIM. Fundador de <strong>{SITE.name}</strong> y CEO de{' '}
+        <strong>{SITE.portfolioCompany}</strong>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container about-grid">
+      <figure class="about-portrait" style="margin: 0;">
+        <Image
+          src={mircoPortrait}
+          alt="Mirco, Ingeniero Civil titulado por la UMSA, fundador de MircoTec"
+          width={640}
+          height={640}
+          widths={[360, 480, 640]}
+          sizes="(max-width: 864px) 100vw, 440px"
+          format="webp"
+          quality={85}
+          loading="lazy"
+        />
+        <figcaption class="hero__portrait-caption">
+          {SITE.founderRole}
+        </figcaption>
+      </figure>
+
+      <div style="display: grid; gap: 1.25rem;">
+        <h2 class="section-title">Historia y Enfoque Profesional</h2>
+        <p class="lead">
+          Titulado en Ingeniería Civil por la <strong>{SITE.university}</strong> en La Paz, Bolivia.
+          Mi práctica profesional se enfoca en el cálculo estructural, combinando los fundamentos
+          sólidos de la ingeniería civil con flujos de automatización modernos, apoyo puntual de IA
+          para acelerar tareas repetitivas y coordinación BIM.
+        </p>
+        <p class="muted" style="margin: 0;">
+          Como parte de mi portafolio empresarial dirijo{' '}
+          <strong>{SITE.portfolioCompany}</strong>, aplicando estos mismos estándares de precisión,
+          optimización y claridad documental a cada proyecto residencial, comercial o industrial.
+        </p>
+        <div class="value-note">
+          <strong>Mi misión:</strong> Eliminar los cuellos de botella entre el diseño arquitectónico
+          y la ejecución en obra. Creo firmemente que un buen calculista no solo garantiza que una
+          estructura sea segura, sino que facilita el trabajo del arquitecto y protege la inversión
+          del constructor.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="valores-title">
+    <div class="container">
+      <div class="section__header">
+        <p class="eyebrow">Valores clave</p>
+        <h2 id="valores-title" class="section-title">Compromiso en cada entregable</h2>
+      </div>
+
+      <div class="grid-3">
+        {
+          SITE.values.map((value) => (
+            <article class="card">
+              <h3 class="card__title">{value.title}</h3>
+              <p class="card__text">{value.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner />
+</BaseLayout>

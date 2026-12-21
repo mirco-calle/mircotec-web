@@ -1,0 +1,242 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../config/site';
+import { mailtoUrl, whatsappUrl } from '../../lib/contact';
+import {
+  breadcrumbs,
+  businessNode,
+  contactPageNode,
+  organizationNode,
+  websiteNode,
+} from '../../seo/schema';
+
+const title = 'Contacto y Cotización Estructural | MircoTec';
+const description =
+  'Solicita una cotización de cálculo estructural o modelado BIM en menos de 24 horas. Atención en La Paz, Bolivia y remota internacional.';
+const path = '/contacto/';
+const waDirect = whatsappUrl(
+  'Hola Mirco, quiero cotizar un proyecto estructural con MircoTec. Adjunto detalles:',
+);
+
+const graph = [
+  organizationNode(),
+  websiteNode(),
+  businessNode(),
+  contactPageNode(path, title, description),
+  breadcrumbs([
+    { name: 'Inicio', path: '/' },
+    { name: 'Contacto', path },
+  ]),
+];
+---
+
+<BaseLayout title={title} description={description} path={path} graph={graph}>
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <ol class="breadcrumbs" aria-label="Ruta de navegación">
+        <li><a href="/">Inicio</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">Contacto</li>
+      </ol>
+      <span class="badge badge--green">
+        <span class="status-dot" aria-hidden="true"></span>
+        Cotización en menos de 24 horas
+      </span>
+      <h1 class="page-title">
+        Cotiza tu <span class="text-gradient">Próximo Proyecto</span>
+      </h1>
+      <div class="divider-bar"></div>
+      <p class="lead">
+        Atiendo proyectos en La Paz, toda Bolivia y de forma remota para estudios en el exterior.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact-grid">
+      <div class="card">
+        <h2 class="card__title">Datos del proyecto</h2>
+        <p class="card__text">
+          Para enviarte una cotización precisa en menos de 24 horas, cuéntame brevemente sobre tu
+          proyecto o compárteme un enlace a los planos preliminares (Google Drive / WeTransfer).
+        </p>
+
+        <form class="form" id="cotizacion-form" data-wa={SITE.whatsapp} novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="nombre">Nombre y Apellido</label>
+              <input id="nombre" name="nombre" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="empresa">Empresa / Estudio de Arquitectura</label>
+              <input id="empresa" name="empresa" autocomplete="organization" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="correo">Correo Electrónico</label>
+              <input id="correo" name="correo" type="email" autocomplete="email" required />
+            </div>
+            <div class="field">
+              <label for="whatsapp">WhatsApp / Teléfono</label>
+              <input
+                id="whatsapp"
+                name="whatsapp"
+                type="tel"
+                inputmode="tel"
+                autocomplete="tel"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="tipo">Tipo de Proyecto</label>
+              <select id="tipo" name="tipo">
+                <option value="Vivienda">Vivienda</option>
+                <option value="Edificio">Edificio</option>
+                <option value="Nave Industrial">Nave Industrial</option>
+                <option value="Remodelación">Remodelación</option>
+                <option value="Tercerización BIM">Tercerización BIM</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="area">Área aprox. (m²) y niveles</label>
+              <input id="area" name="area" placeholder="Ej. 450 m², 4 niveles" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="mensaje">Mensaje o enlace a planos (Google Drive / WeTransfer)</label>
+            <textarea
+              id="mensaje"
+              name="mensaje"
+              rows="4"
+              placeholder="Cuéntame sobre el proyecto, plazo estimado o pega el enlace a tus planos."
+            ></textarea>
+          </div>
+
+          <input type="text" name="web" tabindex="-1" autocomplete="off" hidden />
+
+          <button class="btn btn--primary" type="submit" data-track="form_submit">
+            Solicitar Cotización
+          </button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <aside class="card" aria-label="Datos directos de contacto">
+        <h2 class="card__title">Datos Directos</h2>
+        <dl class="dl-list">
+          <div>
+            <dt>Marca Principal</dt>
+            <dd>{SITE.name}</dd>
+          </div>
+          <div>
+            <dt>Dirección Técnica</dt>
+            <dd>{SITE.founderRole}</dd>
+          </div>
+          <div>
+            <dt>Ubicación</dt>
+            <dd>{SITE.address.display}</dd>
+          </div>
+          <div>
+            <dt>WhatsApp Directo</dt>
+            <dd>
+              <a
+                href={waDirect}
+                target="_blank"
+                rel="noopener"
+                data-track="cta_whatsapp_click"
+                style="color: var(--accent-text); font-weight: 600;"
+              >
+                {SITE.phoneDisplay}
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt>Correo</dt>
+            <dd>
+              <a href={mailtoUrl} style="color: var(--accent-text);">{SITE.email}</a>
+            </dd>
+          </div>
+          <div>
+            <dt>Portafolio · Facebook</dt>
+            <dd>
+              <a
+                href={SITE.facebook}
+                target="_blank"
+                rel="noopener"
+                style="color: var(--accent-text);"
+              >
+                Página de EC Construct
+              </a>
+            </dd>
+          </div>
+        </dl>
+
+        <div class="card__footer">
+          <a
+            class="btn btn--secondary"
+            href={waDirect}
+            target="_blank"
+            rel="noopener"
+            data-track="cta_whatsapp_click"
+            style="width: 100%;"
+          >
+            Escribir por WhatsApp ahora
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <script>
+    const form = document.querySelector<HTMLFormElement>('#cotizacion-form');
+    const status = document.querySelector<HTMLElement>('#form-status');
+
+    if (form && status) {
+      const params = new URLSearchParams(window.location.search);
+      const pkg = params.get('paquete');
+      const mensajeInput = form.querySelector<HTMLTextAreaElement>('#mensaje');
+      if (pkg && mensajeInput && !mensajeInput.value) {
+        const labels: Record<string, string> = {
+          esencial: 'Paquete 1: Esencial',
+          'bim-pro': 'Paquete 2: BIM Pro & Optimización',
+          partner: 'Paquete 3: Partner Estructural / Tercerización',
+        };
+        if (labels[pkg]) {
+          mensajeInput.value = `Interés en: ${labels[pkg]}\n`;
+        }
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+        const fd = new FormData(form);
+        if (String(fd.get('web') ?? '').trim() !== '') return;
+
+        const waNumber = form.dataset['wa'] ?? '59163136673';
+        const lines = [
+          'Hola Mirco, solicito cotización en MircoTec:',
+          `• Nombre: ${String(fd.get('nombre') ?? '')}`,
+          fd.get('empresa') ? `• Empresa/Estudio: ${String(fd.get('empresa'))}` : '',
+          `• Correo: ${String(fd.get('correo') ?? '')}`,
+          `• WhatsApp: ${String(fd.get('whatsapp') ?? '')}`,
+          `• Tipo de proyecto: ${String(fd.get('tipo') ?? '')}`,
+          fd.get('area') ? `• Área/niveles: ${String(fd.get('area'))}` : '',
+          fd.get('mensaje') ? `• Detalles: ${String(fd.get('mensaje'))}` : '',
+        ].filter(Boolean);
+
+        const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
+        status.textContent = 'Abriendo WhatsApp con el resumen de tu solicitud…';
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+    }
+  </script>
+</BaseLayout>

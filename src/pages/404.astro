@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Página no encontrada (404) | MircoTec';
+const description =
+  'La página que buscas no existe o fue movida. Vuelve al inicio de MircoTec para explorar nuestros servicios estructurales y BIM.';
+---
+
+<BaseLayout title={title} description={description} path="/404/" noindex>
+  <section class="page-hero" style="min-height: 60svh; display: grid; align-items: center;">
+    <div class="container page-hero__inner">
+      <p class="eyebrow">Error 404</p>
+      <h1 class="display-title">Página no encontrada</h1>
+      <p class="lead">
+        El enlace que seguiste no está disponible. Puedes volver al inicio o revisar nuestros
+        paquetes de ingeniería estructural y BIM.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="/">Volver al inicio</a>
+        <a class="btn btn--secondary" href="/servicios/">Ver servicios</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

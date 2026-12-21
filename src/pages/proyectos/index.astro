@@ -1,0 +1,291 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import PortfolioCarousel, { type CarouselSlide } from '../../components/PortfolioCarousel.astro';
+import PdfViewerModal from '../../components/PdfViewerModal.astro';
+import { SITE } from '../../config/site';
+import {
+  breadcrumbs,
+  businessNode,
+  organizationNode,
+  webPageNode,
+  websiteNode,
+} from '../../seo/schema';
+
+import renderPrincipal from '../../assets/projects/proyecto-1/01-render-principal.jpeg';
+import renderLateral from '../../assets/projects/proyecto-1/02-render-lateral.jpeg';
+import modeloAnalitico from '../../assets/projects/proyecto-1/03-modelo-analitico-3d.png';
+import modeloEstructural from '../../assets/projects/proyecto-1/04-modelo-estructural-3d.png';
+import diagramaMomentos from '../../assets/projects/proyecto-1/05-diagrama-momentos.png';
+import diagramaCortantes from '../../assets/projects/proyecto-1/06-diagrama-cortantes.png';
+import diagramaAxiales from '../../assets/projects/proyecto-1/07-diagrama-axiales.png';
+
+const title = 'Proyectos y Portafolio Estructural | MircoTec';
+const description =
+  'Portafolio de ingeniería estructural y casos de estudio de MircoTec, incluyendo el edificio de 6 pisos con memoria de cálculo PDF y EC Construct.';
+const path = '/proyectos/';
+const graph = [
+  organizationNode(),
+  websiteNode(),
+  businessNode(),
+  webPageNode(path, title, description),
+  breadcrumbs([
+    { name: 'Inicio', path: '/' },
+    { name: 'Proyectos', path },
+  ]),
+];
+
+const proyecto1Slides: readonly CarouselSlide[] = [
+  {
+    src: renderPrincipal,
+    alt: 'Render arquitectónico principal en esquina del edificio residencial y comercial de 6 pisos',
+    caption: 'Render arquitectónico — Fachada principal en esquina',
+  },
+  {
+    src: renderLateral,
+    alt: 'Render arquitectónico de perspectiva lateral del edificio de 6 pisos y entorno urbano',
+    caption: 'Render arquitectónico — Perspectiva lateral',
+  },
+  {
+    src: modeloAnalitico,
+    alt: 'Modelo analítico estructural 3D del edificio de 6 pisos con pórticos, losas y escaleras',
+    caption: 'Modelo analítico 3D — Pórticos, losas y caja de ascensor',
+  },
+  {
+    src: modeloEstructural,
+    alt: 'Vista isométrica del modelo estructural 3D de hormigón armado y fundaciones',
+    caption: 'Modelo estructural 3D — Isometría de hormigón y fundaciones',
+  },
+  {
+    src: diagramaMomentos,
+    alt: 'Diagrama de momentos flectores en el pórtico estructural de 6 pisos',
+    caption: 'Análisis estructural — Diagrama de momentos flectores',
+  },
+  {
+    src: diagramaCortantes,
+    alt: 'Diagrama de esfuerzos cortantes en vigas y columnas del pórtico',
+    caption: 'Análisis estructural — Diagrama de esfuerzos cortantes',
+  },
+  {
+    src: diagramaAxiales,
+    alt: 'Diagrama de cargas axiales en las columnas de hormigón armado',
+    caption: 'Análisis estructural — Diagrama de fuerzas axiales en columnas',
+  },
+];
+
+const pdfUrl = '/docs/memoria-calculo-edificio-6-pisos.pdf';
+
+const categoryOf = (id: string): string => {
+  if (id === 'ec-construct-portafolio') return 'empresa';
+  if (id === 'edificio-8-niveles-robot') return 'modelo-3d';
+  return 'caso';
+};
+---
+
+<BaseLayout title={title} description={description} path={path} graph={graph}>
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <ol class="breadcrumbs" aria-label="Ruta de navegación">
+        <li><a href="/">Inicio</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">Proyectos</li>
+      </ol>
+      <span class="badge">Portafolio</span>
+      <h1 class="page-title">
+        Proyectos y <span class="text-gradient">Casos de Estudio</span>
+      </h1>
+      <div class="divider-bar"></div>
+      <p class="lead">
+        Una muestra real del nivel de detalle en modelado, análisis estructural y documentación en
+        PDF que recibe tu equipo, incluyendo iniciativas que dirijo como{' '}
+        <strong>{SITE.portfolioCompany}</strong>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="filter-bar" role="group" aria-label="Filtrar proyectos" data-filter-group>
+        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">
+          Todos
+        </button>
+        <button class="filter-btn" type="button" data-filter="modelo-3d" aria-pressed="false">
+          Modelos 3D &amp; Cálculo
+        </button>
+        <button class="filter-btn" type="button" data-filter="empresa" aria-pressed="false">
+          Empresas en Portafolio
+        </button>
+        <button class="filter-btn" type="button" data-filter="caso" aria-pressed="false">
+          Casos Modelo
+        </button>
+      </div>
+
+      <!-- Proyecto 1 Destacado: Carrusel real + Visor de Memoria de Cálculo PDF -->
+      <article
+        class="project-featured"
+        id="proyecto-edificio-6-pisos"
+        data-project-card
+        data-category="modelo-3d"
+      >
+        <PortfolioCarousel
+          id="proyecto-1"
+          label="Galería del edificio residencial y comercial de 6 pisos"
+          slides={proyecto1Slides}
+        />
+
+        <div class="project-featured__body">
+          <span class="badge badge--green">
+            <span class="status-dot" aria-hidden="true"></span>
+            Proyecto Real · Memoria PDF (28 págs.)
+          </span>
+
+          <h2 class="card__title" style="font-size: 1.5rem;">
+            Edificio Residencial y Comercial de 6 Pisos (+ PB y Fundación)
+          </h2>
+
+          <p class="card__text">
+            Diseño y verificación estructural completa en hormigón armado bajo{' '}
+            <strong>NB 1225001:2020 / ACI 318-19</strong> en{' '}
+            <strong>Villa Tunari — El Alto, La Paz, Bolivia</strong>. Sistema de pórticos
+            espaciales, muros de hormigón (caja de ascensor) y losas alivianadas.
+          </p>
+
+          <div class="spec-grid">
+            <div class="spec-box">
+              <span class="spec-box__label">Hormigón / Acero</span>
+              <span class="spec-box__value">H-25 / B 500 S</span>
+            </div>
+            <div class="spec-box">
+              <span class="spec-box__label">Altura Total</span>
+              <span class="spec-box__value">19.84 m</span>
+            </div>
+            <div class="spec-box">
+              <span class="spec-box__label">Hormigón Neto</span>
+              <span class="spec-box__value">329.50 m³</span>
+            </div>
+            <div class="spec-box">
+              <span class="spec-box__label">Acero Neto</span>
+              <span class="spec-box__value">22 222.41 kg</span>
+            </div>
+          </div>
+
+          <dl class="dl-list">
+            <div>
+              <dt>Responsable del Cálculo</dt>
+              <dd>Ing. Mirco Calle Sanchez · RNI SIB: 47634</dd>
+            </div>
+            <div>
+              <dt>Entregables</dt>
+              <dd>Renders + Modelo estructural 3D + Diagramas de esfuerzos + Memoria PDF</dd>
+            </div>
+          </dl>
+
+          <div class="project-featured__actions">
+            <button
+              type="button"
+              class="btn btn--primary"
+              data-pdf-open
+              data-pdf-src={pdfUrl}
+              data-pdf-title="Memoria de Cálculo — Edificio de 6 Pisos"
+              data-pdf-filename="Memoria_Calculo_Estructural.pdf"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" />
+              </svg>
+              Ver Memoria de Cálculo (PDF)
+            </button>
+
+            <a
+              class="btn btn--secondary"
+              href={pdfUrl}
+              download="Memoria_Calculo_Estructural.pdf"
+            >
+              Descargar PDF
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <div class="grid-3">
+        {
+          SITE.projects.map((project) => (
+            <article
+              class="card card-hover"
+              id={project.id}
+              data-project-card
+              data-category={categoryOf(project.id)}
+            >
+              <span class:list={['badge', project.id === 'ec-construct-portafolio' && 'badge--green']}>
+                {project.tag}
+              </span>
+              <h2 class="card__title">{project.title}</h2>
+              <dl class="dl-list">
+                <div>
+                  <dt>Tipo de Cliente</dt>
+                  <dd>{project.clientType}</dd>
+                </div>
+                <div>
+                  <dt>Desafío</dt>
+                  <dd>{project.challenge}</dd>
+                </div>
+                <div>
+                  <dt>Solución Aplicada</dt>
+                  <dd>{project.solution}</dd>
+                </div>
+                <div>
+                  <dt>Entregables</dt>
+                  <dd>{project.deliverables}</dd>
+                </div>
+              </dl>
+              {project.id === 'ec-construct-portafolio' && (
+                <div class="card__footer">
+                  <a
+                    class="btn btn--success"
+                    href={SITE.facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style="width: 100%;"
+                  >
+                    Ver EC Construct en Facebook →
+                  </a>
+                </div>
+              )}
+              {project.id === 'edificio-8-niveles-robot' && (
+                <div class="card__footer">
+                  <a class="btn btn--ghost" href="/#recorrido-cimentacion" style="width: 100%;">
+                    Ver animación 3D en Inicio →
+                  </a>
+                </div>
+              )}
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner />
+  <PdfViewerModal />
+
+  <script>
+    const group = document.querySelector<HTMLElement>('[data-filter-group]');
+    if (group) {
+      const buttons = group.querySelectorAll<HTMLButtonElement>('button[data-filter]');
+      const cards = document.querySelectorAll<HTMLElement>('[data-project-card]');
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset['filter'] ?? 'all';
+          buttons.forEach((b) => {
+            b.setAttribute('aria-pressed', String(b === btn));
+          });
+          cards.forEach((card) => {
+            const cat = card.dataset['category'] ?? '';
+            card.hidden = !(filter === 'all' || cat === filter);
+          });
+        });
+      });
+    }
+  </script>
+</BaseLayout>

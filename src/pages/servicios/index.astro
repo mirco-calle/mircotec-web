@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PackageCard from '../../components/PackageCard.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { SITE } from '../../config/site';
+import {
+  breadcrumbs,
+  businessNode,
+  organizationNode,
+  serviceNode,
+  webPageNode,
+  websiteNode,
+} from '../../seo/schema';
+
+const title = 'Servicios y Paquetes Estructurales B2B | MircoTec';
+const description =
+  'Cálculo estructural en ETABS, Robot y SAFE, modelado BIM en Revit, optimización de cuantías y paquetes Esencial, BIM Pro y Partner Estructural.';
+const path = '/servicios/';
+const graph = [
+  organizationNode(),
+  websiteNode(),
+  businessNode(),
+  serviceNode(path, 'Ingeniería Estructural y Modelado BIM', description),
+  webPageNode(path, title, description),
+  breadcrumbs([
+    { name: 'Inicio', path: '/' },
+    { name: 'Servicios', path },
+  ]),
+];
+---
+
+<BaseLayout title={title} description={description} path={path} graph={graph}>
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <ol class="breadcrumbs" aria-label="Ruta de navegación">
+        <li><a href="/">Inicio</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">Servicios</li>
+      </ol>
+      <span class="badge">Servicios B2B</span>
+      <h1 class="page-title">
+        Servicios de Ingeniería <span class="text-gradient">Estructural y BIM</span>
+      </h1>
+      <div class="divider-bar"></div>
+      <p class="lead">
+        Diseñados para aportar certeza técnica, rapidez de entrega y rentabilidad a tus proyectos de
+        construcción.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-3">
+        {
+          SITE.serviceBlocks.map((block) => (
+            <article class="card" id={block.id}>
+              <h2 class="card__title">{block.title}</h2>
+              <p class="card__text">{block.description}</p>
+              {block.idealFor && (
+                <p class="value-note">
+                  <strong>Ideal para:</strong> {block.idealFor}
+                </p>
+              )}
+              <div>
+                <p class="eyebrow" style="margin-bottom: 0.5rem;">Entregables</p>
+                <ul class="card__list">
+                  {block.deliverables.map((item) => <li>{item}</li>)}
+                </ul>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="paquetes" aria-labelledby="paquetes-title">
+    <div class="container">
+      <div class="section__header section__header--center">
+        <p class="eyebrow">Paquetes de Trabajo</p>
+        <h2 id="paquetes-title" class="section-title">Comparativa de Paquetes B2B</h2>
+        <p class="lead">
+          Elige el nivel de alcance que mejor se adapte a tu estudio de arquitectura, constructora o
+          firma BIM.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        {SITE.packages.map((pkg) => <PackageCard pkg={pkg} />)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    title="¿Necesitas un alcance personalizado para un proyecto especial?"
+    text="Envíame los planos o el modelo preliminar y armamos una propuesta técnica ajustada a tu cronograma."
+    ctaLabel="Hablemos de tu proyecto"
+  />
+</BaseLayout>

@@ -1,0 +1,64 @@
+---
+import { SITE } from '../config/site';
+import { mailtoUrl, whatsappUrl } from '../lib/contact';
+
+const waLink = whatsappUrl('Hola Mirco, quiero cotizar un proyecto estructural con MircoTec.');
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-title">{SITE.name}</p>
+        <p class="muted" style="margin: 0; font-size: 0.9375rem;">
+          Ingeniería estructural de alta precisión, modelado BIM y automatización de flujos de
+          cálculo. Dirigido por <strong>{SITE.founderName}</strong> (CEO de{' '}
+          <strong>{SITE.portfolioCompany}</strong>).
+        </p>
+      </div>
+
+      <div>
+        <p class="footer-title">Navegación</p>
+        <ul class="footer-list">
+          {
+            SITE.nav.map((item) => (
+              <li>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer-title">Contacto Directo</p>
+        <ul class="footer-list">
+          <li>{SITE.address.display}</li>
+          <li>
+            <a
+              href={waLink}
+              target="_blank"
+              rel="noopener"
+              data-track="cta_whatsapp_click"
+            >
+              WhatsApp: {SITE.phoneDisplay}
+            </a>
+          </li>
+          <li>
+            <a href={mailtoUrl}>{SITE.email}</a>
+          </li>
+          <li>
+            <a href={SITE.facebook} target="_blank" rel="noopener">
+              EC Construct en Facebook
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© {new Date().getFullYear()} {SITE.name}. Todos los derechos reservados.</span>
+      <span>{SITE.university} · {SITE.address.city}, Bolivia</span>
+    </div>
+  </div>
+</footer>
